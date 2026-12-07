@@ -93,6 +93,25 @@
       z-index: 9999;
     }
 
+        /* Pecahan Susun Rapi ala Matematika SD */
+    .frac-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.16em;
+      font-size: 0.85em;
+      font-weight: 800;
+    }
+    .frac-num {
+      padding: 0 0.22em 0.08em 0.22em;
+      border-bottom: 2px solid currentColor;
+    }
+    .frac-den {
+      padding: 0.08em 0.22em 0 0.22em;
+    }
+
     /* Formatted Data Table inside Passage */
     .passage-table {
       width: 100%;
@@ -216,27 +235,36 @@
           </div>
         </div>
 
-        <button
-          type="submit"
-          class="pid-btn w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-display font-extrabold text-lg shadow-lg shadow-sky-600/25 flex items-center justify-center gap-3"
-        >
-          <span>Buka Dashboard Kelas</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button
+            type="submit"
+            class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-display font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition"
+          >
+            <span>Masuk Kelas</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <button
+            type="button"
+            onclick="openPasswordModal()"
+            class="py-3 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-key text-amber-600"></i>
+            <span>Ganti Password</span>
+          </button>
+        </div>
 
         <!-- Default Credentials Info & Fullscreen Quick Button -->
-        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div class="bg-amber-50 border border-amber-200/80 text-amber-900 px-3.5 py-2 rounded-xl font-medium">
-            <i class="fa-solid fa-key text-amber-600 mr-1"></i>
-            Akun Bawaan: <strong class="font-bold">guru</strong> / Sandi: <strong class="font-bold">jsm123</strong>
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="bg-slate-50 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium">
+            Bawaan: <strong class="font-bold">guru</strong> / <strong class="font-bold">jsm123</strong>
           </div>
           <button
             type="button"
             onclick="toggleFullscreen()"
-            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-2 transition"
+            class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-1.5 transition"
           >
             <i class="fa-solid fa-expand"></i>
-            <span>Layar Penuh PID</span>
+            <span>Layar Penuh</span>
           </button>
         </div>
       </form>
@@ -244,77 +272,85 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: DASHBOARD GURU (ALUR CEPAT 3 KETUKAN)                         -->
+  <!-- VIEW 2: DASHBOARD GURU (KOMPAK, CEPAT & AI GENERATOR)                 -->
   <!-- ===================================================================== -->
   <section id="view-dashboard" class="hidden min-h-screen flex flex-col">
-    <!-- Top Navigation Bar -->
-    <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- Compact Top Navigation Bar -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
         <!-- Brand -->
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white flex flex-col items-center justify-center shadow-md border-2 border-amber-300 shrink-0">
-            <span class="font-display font-black text-base leading-none">JSM</span>
-            <i class="fa-solid fa-shoe-prints text-[10px] text-amber-200 mt-0.5"></i>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 to-teal-600 text-white flex items-center justify-center shadow-sm border border-amber-300 shrink-0">
+            <span class="font-display font-black text-xs leading-none">JSM</span>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-none">Jejak 10 Menit</h1>
-              <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                PID Ready
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-none">Jejak 10 Menit</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                PID
               </span>
             </div>
-            <p id="teacher-greeting" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-              Selamat pagi, Bapak/Ibu Guru! Pilih Kelas & TP hari ini.
+            <p id="teacher-greeting" class="text-[11px] text-slate-500 font-medium leading-tight">
+              Selamat pagi, Bapak/Ibu Guru!
             </p>
           </div>
         </div>
 
-        <!-- Action Buttons for Teacher on PID -->
-        <div class="flex flex-wrap items-center gap-2">
+        <!-- Compact Action Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onclick="openMaterialModal()"
-            class="pid-btn px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm sm:text-base shadow-sm flex items-center gap-2"
+            class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1 transition"
           >
-            <i class="fa-solid fa-plus-circle"></i>
+            <i class="fa-solid fa-plus"></i>
             <span>Tambah TP</span>
           </button>
 
           <button
             type="button"
-            onclick="openBackupModal()"
-            class="pid-btn px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2"
-            title="Ekspor atau Impor Paket Materi JSON antar PID"
+            onclick="openPasswordModal()"
+            class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs flex items-center gap-1 transition"
+            title="Ganti Password"
           >
-            <i class="fa-solid fa-file-export text-teal-600"></i>
-            <span class="hidden lg:inline">Ekspor / Impor</span>
+            <i class="fa-solid fa-key text-amber-600"></i>
+            <span>Ganti Password</span>
           </button>
 
           <button
             type="button"
-            onclick="openAccountModal()"
-            class="pid-btn px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2"
-            title="Pengaturan Akun Guru"
+            onclick="openAISettingsModal()"
+            class="px-2.5 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 font-bold text-xs flex items-center gap-1 transition"
+            title="Atur API Key AI Online (Gemini / Groq)"
           >
-            <i class="fa-solid fa-user-gear text-indigo-600"></i>
-            <span class="hidden lg:inline">Akun</span>
+            <i class="fa-solid fa-wand-magic-sparkles text-violet-600"></i>
+            <span id="ai-key-badge">Atur AI</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openBackupModal()"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition"
+            title="Ekspor / Impor JSON"
+          >
+            <i class="fa-solid fa-file-export text-teal-600"></i>
+            <span class="hidden md:inline">JSON</span>
           </button>
 
           <button
             type="button"
             onclick="toggleFullscreen()"
-            class="pid-btn px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm flex items-center gap-2"
-            title="Layar Penuh PID"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition"
+            title="Layar Penuh"
           >
             <i class="fa-solid fa-expand"></i>
-            <span class="hidden sm:inline">Layar Penuh</span>
           </button>
 
           <button
             type="button"
             onclick="logoutTeacher()"
-            class="pid-btn px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm flex items-center gap-2"
-            title="Kunci & Keluar"
+            class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center gap-1 transition"
+            title="Kunci"
           >
             <i class="fa-solid fa-lock"></i>
             <span>Kunci</span>
@@ -324,79 +360,131 @@
     </header>
 
     <!-- Main Dashboard Workspace -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-5">
 
-      <!-- LANGKAH 1: PILIH JENJANG KELAS (3 - 6) -->
-      <section aria-labelledby="step1-heading">
-        <div class="flex items-center justify-between mb-3.5">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-full bg-sky-600 text-white font-display font-black text-sm flex items-center justify-center shadow-sm">1</span>
-            <h2 id="step1-heading" class="text-lg sm:text-xl font-extrabold text-slate-800">Pilih Jenjang Kelas</h2>
-          </div>
-          <span class="text-xs sm:text-sm font-semibold text-slate-500">Kurikulum Merdeka • Fase B & C</span>
-        </div>
-
-        <div id="grade-cards-container" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          <!-- Rendered by JS -->
-        </div>
-      </section>
-
-      <!-- LANGKAH 2: FILTER MATA PELAJARAN & FOKUS (LITERASI / NUMERASI) -->
-      <section aria-labelledby="step2-heading" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-display font-black text-sm flex items-center justify-center shadow-sm">2</span>
-            <h2 id="step2-heading" class="text-lg sm:text-xl font-extrabold text-slate-800">Pilih Mata Pelajaran & Fokus Penguatan</h2>
+      <!-- BARIS 1: PILIH KELAS (KOMPAK) & FOKUS LITNUM -->
+      <section class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs font-extrabold text-slate-500 mr-1">Kelas:</span>
+            <div id="grade-cards-container" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Focus Toggle: Semua / Literasi / Numerasi -->
-          <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 self-start">
-            <button type="button" data-focus="ALL" onclick="setFocusFilter('ALL')" class="focus-filter-btn px-4 py-2.5 rounded-xl text-sm font-extrabold transition">
-              Semua Fokus
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button type="button" data-focus="ALL" onclick="setFocusFilter('ALL')" class="focus-filter-btn px-3 py-1 rounded-lg text-xs font-extrabold transition">
+              Semua LITNUM
             </button>
-            <button type="button" data-focus="Literasi" onclick="setFocusFilter('Literasi')" class="focus-filter-btn px-4 py-2.5 rounded-xl text-sm font-extrabold transition flex items-center gap-2">
+            <button type="button" data-focus="Literasi" onclick="setFocusFilter('Literasi')" class="focus-filter-btn px-3 py-1 rounded-lg text-xs font-extrabold transition flex items-center gap-1">
               <i class="fa-solid fa-book-open"></i> Literasi
             </button>
-            <button type="button" data-focus="Numerasi" onclick="setFocusFilter('Numerasi')" class="focus-filter-btn px-4 py-2.5 rounded-xl text-sm font-extrabold transition flex items-center gap-2">
+            <button type="button" data-focus="Numerasi" onclick="setFocusFilter('Numerasi')" class="focus-filter-btn px-3 py-1 rounded-lg text-xs font-extrabold transition flex items-center gap-1">
               <i class="fa-solid fa-calculator"></i> Numerasi
             </button>
           </div>
         </div>
 
-        <!-- Subject Pills -->
-        <div id="subject-pills-container" class="flex flex-wrap gap-2.5">
-          <!-- Rendered by JS -->
-        </div>
-      </section>
+        <div id="subject-pills-container" class="flex flex-wrap gap-1.5"></div>
 
-      <!-- LANGKAH 3: DAFTAR TUJUAN PEMBELAJARAN (TP) HARI INI -->
-      <section aria-labelledby="step3-heading" class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-display font-black text-sm flex items-center justify-center shadow-sm">3</span>
-            <div>
-              <h2 id="step3-heading" class="text-lg sm:text-xl font-extrabold text-slate-800">
-                Daftar Tujuan Pembelajaran (TP)
-              </h2>
-              <p id="tp-count-subtitle" class="text-sm text-slate-500 font-medium">Menampilkan materi siap tayang untuk kelas</p>
+        <!-- INPUT TOPIK + INPUT TUJUAN PELAJARAN + TOMBOL SEARCH & GENERATE AI ONLINE -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+              <i class="fa-solid fa-magnifying-glass text-sky-600"></i>
+              Cari atau Generate Materi LITNUM (Topik & Tujuan Pelajaran)
+            </span>
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer select-none">
+                <input type="checkbox" id="search-all-grades-checkbox" onchange="renderDashboard()" class="w-3.5 h-3.5 rounded text-sky-600" />
+                <span>Semua kelas</span>
+              </label>
+              <button
+                type="button"
+                id="clear-search-btn"
+                onclick="clearSearchFilters()"
+                class="hidden px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
+              >
+                Reset Pencarian
+              </button>
             </div>
           </div>
 
-          <!-- Quick Search Input -->
-          <div class="relative w-full sm:w-72">
-            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input
-              type="text"
-              id="tp-search-input"
-              oninput="renderDashboard()"
-              placeholder="Cari judul atau TP..."
-              class="w-full h-12 pl-11 pr-4 rounded-2xl bg-white border border-slate-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-700 shadow-sm"
-            />
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+            <!-- Input Topik -->
+            <div class="md:col-span-4">
+              <label for="search-title-input" class="block text-[11px] font-extrabold text-slate-600 mb-1">
+                Topik Materi LITNUM
+              </label>
+              <input
+                type="text"
+                id="search-title-input"
+                oninput="renderDashboard()"
+                onkeydown="if(event.key==='Enter'){event.preventDefault(); searchOrGenerateLITNUM();}"
+                placeholder="Misal: Ekosistem Laut, Pecahan, Hemat Air..."
+                class="w-full h-10 px-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 focus:border-sky-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800 transition"
+              />
+            </div>
+
+            <!-- Input Tujuan Pelajaran (TP) -->
+            <div class="md:col-span-5">
+              <label for="search-tp-input" class="block text-[11px] font-extrabold text-slate-600 mb-1">
+                Tujuan Pelajaran (TP)
+              </label>
+              <input
+                type="text"
+                id="search-tp-input"
+                oninput="renderDashboard()"
+                onkeydown="if(event.key==='Enter'){event.preventDefault(); searchOrGenerateLITNUM();}"
+                placeholder="Misal: Menemukan ide pokok, menghitung luas..."
+                class="w-full h-10 px-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800 transition"
+              />
+            </div>
+
+            <!-- Tombol Search (Cari & Generate AI Online) -->
+            <div class="md:col-span-3 flex gap-1.5">
+              <button
+                type="button"
+                id="btn-search-ai"
+                onclick="searchOrGenerateLITNUM()"
+                class="flex-1 h-10 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition"
+              >
+                <i id="btn-search-ai-icon" class="fa-solid fa-magnifying-glass"></i>
+                <span id="btn-search-ai-text">Search / AI</span>
+              </button>
+              <button
+                type="button"
+                onclick="generateLITNUMWithAI(true)"
+                class="h-10 px-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1 transition"
+                title="Generate materi LITNUM baru dengan AI Online"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status / AI Result Banner -->
+          <div id="ai-status-banner" class="hidden p-2.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-950 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span id="ai-status-text" class="font-semibold"></span>
+            <button type="button" onclick="openAISettingsModal()" class="underline font-extrabold text-violet-700">
+              Pengaturan API AI
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAFTAR MATERI LITNUM SIAP MULAI -->
+      <section aria-labelledby="step3-heading" class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="step3-heading" class="text-base sm:text-lg font-extrabold text-slate-800">
+              Materi LITNUM Siap Mulai
+            </h2>
+            <p id="tp-count-subtitle" class="text-xs text-slate-500 font-medium">Menampilkan materi siap tayang</p>
           </div>
         </div>
 
         <!-- TP Cards Grid -->
-        <div id="tp-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div id="tp-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           <!-- Rendered by JS -->
         </div>
       </section>
@@ -526,11 +614,49 @@
       </div>
     </header>
 
-    <!-- Main Split-Screen Classroom Workspace (Optimized for 16:9 PID) -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Mode Switcher Bar: Pisah Materi Full / Pertanyaan Full / Split -->
+    <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <span class="text-xs font-extrabold text-slate-600 px-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-columns text-sky-600"></i> Mode Tampilan Sesi:
+        </span>
+        <div class="flex flex-wrap items-center gap-1.5" id="session-view-mode-bar">
+          <button
+            type="button"
+            id="mode-btn-material"
+            onclick="setSessionDisplayMode('material')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-book-open"></i>
+            <span>Materi Saja (Full)</span>
+          </button>
+          <button
+            type="button"
+            id="mode-btn-questions"
+            onclick="setSessionDisplayMode('questions')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-list-check"></i>
+            <span>Pertanyaan & Soal (Full)</span>
+          </button>
+          <button
+            type="button"
+            id="mode-btn-split"
+            onclick="setSessionDisplayMode('split')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Dua Kolom (Split)</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
-      <!-- LEFT COLUMN (7 Cols): TAHAP 1 PEMANTIK & TAHAP 2 BACAAN / DATA KONTEKSTUAL -->
-      <div class="lg:col-span-7 space-y-5">
+    <!-- Main Classroom Workspace (Supports Full Material, Full Questions, or Split) -->
+    <main id="session-main-workspace" class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: TAHAP 1 PEMANTIK & TAHAP 2 BACAAN / DATA KONTEKSTUAL -->
+      <div id="session-material-column" class="lg:col-span-7 space-y-5">
         <!-- Tahap 1: Pemantik Pagi -->
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 rounded-3xl p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between gap-2 mb-2">
@@ -584,8 +710,8 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN (5 Cols): TAHAP 3 TANTANGAN INTERAKTIF & PANDUAN GURU -->
-      <div class="lg:col-span-5 space-y-5">
+      <!-- RIGHT COLUMN: TAHAP 3 TANTANGAN INTERAKTIF & PANDUAN GURU -->
+      <div id="session-questions-column" class="lg:col-span-5 space-y-5">
         <div class="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm">
           <!-- Header & Question Switcher -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
@@ -979,6 +1105,108 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL 5: GANTI PASSWORD GURU                                          -->
+  <!-- ===================================================================== -->
+  <div id="modal-password" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Ganti Password Guru</h3>
+            <p class="text-[11px] text-slate-600">Perbarui kata sandi masuk aplikasi JSM</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modal-password')" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center border border-slate-200">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="change-password-form" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Username Guru</label>
+          <input type="text" id="pw-username" required class="w-full h-10 px-3 rounded-xl border border-slate-300 font-semibold text-sm text-slate-800 focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Password Lama</label>
+          <input type="password" id="pw-old" required placeholder="Masukkan password saat ini" class="w-full h-10 px-3 rounded-xl border border-slate-300 font-semibold text-sm text-slate-800 focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Password Baru</label>
+          <input type="password" id="pw-new" required minlength="4" placeholder="Minimal 4 karakter" class="w-full h-10 px-3 rounded-xl border border-slate-300 font-semibold text-sm text-slate-800 focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Konfirmasi Password Baru</label>
+          <input type="password" id="pw-confirm" required minlength="4" placeholder="Ulangi password baru" class="w-full h-10 px-3 rounded-xl border border-slate-300 font-semibold text-sm text-slate-800 focus:border-amber-500 focus:outline-none" />
+        </div>
+
+        <div id="pw-error-msg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-password')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-sm">
+            Simpan Password
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: PENGATURAN AI ONLINE (GEMINI / GROQ)                           -->
+  <!-- ===================================================================== -->
+  <div id="modal-ai-settings" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-violet-50 border-b border-violet-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Generator Materi LITNUM AI Online</h3>
+            <p class="text-[11px] text-slate-600">Hubungkan Gemini atau Groq untuk membuat materi otomatis</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modal-ai-settings')" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center border border-slate-200">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="ai-settings-form" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Penyedia AI</label>
+          <select id="ai-provider" onchange="onAIProviderChange()" class="w-full h-10 px-3 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 focus:border-violet-500 focus:outline-none">
+            <option value="gemini">Google Gemini API</option>
+            <option value="groq">Groq API (Cepat)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Model AI</label>
+          <input type="text" id="ai-model" required class="w-full h-10 px-3 rounded-xl border border-slate-300 font-semibold text-xs text-slate-800 focus:border-violet-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">API Key</label>
+          <input type="password" id="ai-apikey" required placeholder="Tempelkan API Key Anda..." class="w-full h-10 px-3 rounded-xl border border-slate-300 font-semibold text-xs text-slate-800 focus:border-violet-500 focus:outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">Disimpan lokal di browser perangkat ini saja.</p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-ai-settings')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs shadow-sm">
+            Simpan Pengaturan AI
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
   <!-- ===================================================================== -->
   <script>
@@ -994,7 +1222,14 @@
     const STORAGE_KEYS = {
       ACCOUNT: 'jsm_teacher_account_v1',
       SESSION: 'jsm_teacher_logged_in_v1',
-      MATERIALS: 'jsm_materials_bank_v1'
+      MATERIALS: 'jsm_materials_bank_v1',
+      AI_CONFIG: 'jsm_ai_config_v1'
+    };
+
+    const DEFAULT_AI_CONFIG = {
+      provider: 'gemini',
+      model: 'gemini-3.5-flash-lite',
+      apiKey: ''
     };
 
     const DEFAULT_ACCOUNT = {
@@ -1062,7 +1297,7 @@
         tp: 'Menemukan informasi tersurat dan pesan moral dalam teks narasi sederhana.',
         title: 'Rahasia Bekal Sehat Raka',
         spark: 'Coba angkat tangan, siapa yang pagi ini sudah sarapan atau membawa bekal sehat dari rumah?',
-        passage: `Setiap pagi sebelum berangkat ke sekolah, Ibu menyiapkan kotak bekal berwarna biru untuk Raka. Di dalam kotak itu ada nasi hangat, telur dadar gulung, tumis buncis, dan potongan buah pepaya segar.\n\nSaat jam istirahat tiba, Raka membuka bekalnya bersama teman sebangkunya, Dito. Dito hanya membawa sebungkus keripik pedas dan minuman manis kemasan. Melihat Dito yang masih tampak lemas, Raka membagi separuh telur dadar dan buah pepayanya kepada Dito.\n\n"Terima kasih, Raka! Ternyata bekal buatan ibumu enak sekali dan bikin perutku kenyang," kata Dito sambil tersenyum. Sejak hari itu, Dito meminta ibunya membawakan bekal makanan bergizi setiap pagi agar kuat belajar dan bermain.`,
+        passage: `Setiap pagi sebelum matahari meninggi, Ibu sudah bangun lebih awal untuk menyiapkan kotak bekal berwarna biru untuk Raka. Di dalam kotak bekal itu tersusun rapi nasi hangat, telur dadar gulung, tumis buncis wortel, dan potongan buah pepaya segar yang manis.\n\nRaka senang membawa bekal dari rumah karena selain rasanya lezat, kebersihannya juga terjamin. Ia juga sering membantu Ibu mencuci wadah bekal setelah pulang sekolah agar siap dipakai kembali esok harinya.\n\nSaat bel istirahat berbunyi, Raka membuka kotak bekalnya di samping teman sebangkunya, Dito. Berbeda dengan Raka, Dito hanya membawa sebungkus keripik pedas dan sebotol minuman manis kemasan. Menjelang siang, Dito merasa perutnya kurang nyaman dan tampak lemas saat diajak mengobrol.\n\nMelihat kondisi Dito, Raka segera menawarkan separuh telur dadar gulung dan beberapa potong buah pepaya segar. "Coba makan ini dulu, Dit. Ada sayur dan buahnya, biar tenagamu pulih," ajak Raka ramah.\n\n"Terima kasih banyak, Raka! Ternyata bekal buatan ibumu enak sekali dan bikin perutku terasa lebih nyaman," kata Dito sambil tersenyum lega. Sejak hari itu, Dito membiasakan diri sarapan dan membawa bekal makanan bergizi dari rumah agar tetap bersemangat belajar dan bermain bersama teman-teman.`,
         questions: [
           {
             question: 'Apa saja isi kotak bekal berwarna biru milik Raka?',
@@ -1132,7 +1367,7 @@
         tp: 'Mengidentifikasi peristiwa perubahan wujud benda padat menjadi cair melalui teks pengamatan.',
         title: 'Ke Mana Perginya Es Batu di Gelas?',
         spark: 'Pernahkah kalian meletakkan es batu di atas meja saat cuaca panas? Apa yang terjadi beberapa menit kemudian?',
-        passage: `Pada siang hari yang cerah, Lani membantu ibunya membuat es jeruk segar. Lani memasukkan tiga bongkah es batu yang keras dan dingin ke dalam gelas berisi air perasan jeruk.\n\nSetelah diletakkan di atas meja selama 15 menit, Lani melihat ukuran es batu di dalam gelas semakin mengecil. Lama-kelamaan, seluruh es batu tersebut menghilang dan berubah menjadi air dingin yang menyatu dengan sari jeruk.\n\nPeristiwa berubahnya benda padat (es batu) menjadi benda cair (air) karena terkena suhu hangat di sekitarnya disebut mencair.`,
+        passage: `Pada siang hari yang terik, Lani membantu ibunya menyiapkan minuman segar di dapur. Lani mengambil beberapa bongkah es batu dari dalam lemari pendingin lalu memasukkannya ke dalam gelas berisi air perasan jeruk.\n\nAwalnya, bongkah es batu itu terasa keras, licin, dan sangat dingin saat disentuh. Bentuknya juga tetap seperti cetakan semula meskipun dipindahkan ke dalam gelas.\n\nSetelah gelas diletakkan di atas meja ruang makan selama 15 menit, Lani mengamati perubahan yang terjadi. Ukuran es batu perlahan mengecil karena bagian tepinya mulai mencair. Sekitar sepuluh menit berikutnya, seluruh bongkah es batu menghilang dan berubah menjadi air yang menyatu dengan es jeruk.\n\nPeristiwa berubahnya wujud benda padat menjadi benda cair akibat pengaruh panas atau suhu hangat di sekitarnya disebut mencair. Selain es batu, kita juga bisa melihat peristiwa mencair pada lilin yang menyala atau mentega yang dipanaskan di atas wajan.`,
         questions: [
           {
             question: 'Mengapa es batu di dalam gelas Lani lama-kelamaan menghilang?',
@@ -1204,7 +1439,7 @@
         tp: 'Memahami penerapan nilai musyawarah untuk mufakat dalam menyelesaikan perbedaan pendapat di kelas.',
         title: 'Musyawarah Menentukan Pojok Baca Kelas',
         spark: 'Jika kelas kita punya dua usulan berbeda untuk menghias ruang kelas, cara terbaik apa yang harus kita lakukan?',
-        passage: `Siswa Kelas 4B mendapat tugas menghias Pojok Baca agar lebih nyaman dikunjungi saat jam istirahat. Saat berdiskusi, muncul dua usulan berbeda. Kelompok Edo mengusulkan tema "Hutan Nusantara" dengan hiasan pohon kertas, sedangkan kelompok Mei mengusulkan tema "Bawah Laut" dengan gambar terumbu karang.\n\nKetua kelas memimpin musyawarah dengan tenang. Setiap kelompok diberi kesempatan menjelaskan alasan usulannya tanpa saling memotong pembicaraan. Akhirnya, seluruh siswa sepakat menggabungkan kedua ide menjadi tema "Alam Indonesia dari Laut hingga Pegunungan". Semua siswa pun gembira dan bekerja sama membuatnya.`,
+        passage: `Menjelang akhir bulan, siswa Kelas 4B mendapat tugas bersama untuk menata dan menghias Pojok Baca kelas. Tujuannya agar sudut baca menjadi tempat yang nyaman, rapi, dan menarik untuk dikunjungi saat jam istirahat maupun sebelum pelajaran dimulai.\n\nKetika berdiskusi, suasana kelas sempat ramai karena muncul dua gagasan yang berbeda. Kelompok Edo mengusulkan tema "Hutan Nusantara" dengan hiasan dedaunan dan pohon kertas, sedangkan kelompok Mei mengusulkan tema "Bawah Laut" lengkap dengan gambar terumbu karang dan ikan hias.\n\nKetua kelas mengajak semua teman untuk menenangkan diri dan melakukan musyawarah. Setiap perwakilan kelompok diberi waktu menjelaskan alasan serta manfaat dari tema yang dipilihnya, sementara anggota kelas lain menyimak dengan saksama tanpa memotong pembicaraan.\n\nSetelah mempertimbangkan kelebihan masing-masing usulan, seluruh siswa sepakat menggabungkan keduanya menjadi tema "Alam Indonesia dari Laut hingga Pegunungan". Keputusan bersama ini diterima dengan lapang dada, lalu semua siswa membagi tugas dan bekerja sama menghias Pojok Baca dengan penuh semangat.`,
         questions: [
           {
             question: 'Bagaimana cara siswa Kelas 4B menyelesaikan perbedaan usulan tema Pojok Baca?',
@@ -1239,7 +1474,7 @@
         tp: 'Memahami kosakata aktivitas pagi hari (morning routine) dan keterangan waktu sederhana dalam teks pendek.',
         title: 'Nadia’s Morning Routine',
         spark: 'What time do you usually wake up in the morning? (Jam berapa kalian biasanya bangun pagi?)',
-        passage: `Hello! My name is Nadia. Every school day, I wake up at half past five (05:30) in the morning. First, I tidy up my bed and take a bath.\n\nAt six o'clock (06:00), I have breakfast with my family. I usually eat fried rice and drink a glass of warm milk. After breakfast, I wear my clean school uniform and check my books.\n\nI go to school at half past six (06:30) with my father by motorcycle. I always arrive at school before seven o'clock.`,
+        passage: `Hello! My name is Nadia. I am a fourth-grade student who likes to keep a simple daily schedule on school days. Every morning, I wake up at half past five (05:30) when the air is still fresh and cool. First, I fold my blanket, tidy up my bed, and prepare my towel before taking a bath.\n\nAt six o'clock (06:00), I have breakfast together with my parents and little brother at the dining table. I usually eat a plate of warm fried rice with egg and drink a glass of warm milk so I have enough energy for the day. After breakfast, I put on my clean school uniform, comb my hair, and double-check my pencil case and notebooks inside my bag.\n\nI leave home and go to school at half past six (06:30) with my father by motorcycle. Even when traffic is a bit busy, I always arrive at school before seven o'clock, greet my teacher and friends with a smile, and get ready for morning activities.`,
         questions: [
           {
             question: 'What does Nadia do at six o’clock (06:00) in the morning?',
@@ -1346,7 +1581,7 @@
         tp: 'Menemukan ide pokok dan hubungan sebab-akibat dalam teks eksplanasi lingkungan.',
         title: 'Sabuk Hijau Hutan Bakau di Pesisir',
         spark: 'Pernahkah kalian melihat pohon yang akarnya mencuat keluar dari lumpur di tepi pantai? Tahukah kalian apa manfaatnya?',
-        passage: `Hutan bakau atau mangrove merupakan ekosistem khas yang tumbuh di wilayah pesisir pantai yang berlumpur. Akar-akar pohon bakau yang saling menjalin kuat berfungsi seperti jaring raksasa alami.\n\nKeberadaan hutan bakau sangat vital sebagai pelindung garis pantai. Ketika gelombang pasang atau ombak besar datang menerjang, rimbunnya akar bakau mampu meredam kekuatan ombak sehingga tanah pantai tidak mudah terkikis oleh abrasi.\n\nSelain mencegah abrasi, sela-sela akar bakau menjadi tempat berlindung dan berkembang biak bagi anak-anak ikan, kepiting, serta udang. Jika hutan bakau rusak akibat penebangan liar, maka nelayan pesisir pun akan kesulitan mendapatkan hasil tangkapan.`,
+        passage: `Hutan bakau atau mangrove merupakan ekosistem khas yang tumbuh subur di wilayah pesisir pantai yang berlumpur dan dipengaruhi oleh pasang surut air laut. Berbeda dengan pohon pada umumnya, tanaman bakau memiliki akar tunjang atau akar napas yang mencuat dan saling menjalin kuat menyerupai jaring alami.\n\nKeberadaan hutan bakau sangat vital sebagai benteng pelindung garis pantai. Ketika gelombang pasang atau ombak besar datang menerjang dari arah laut, susunan akar bakau yang kokoh mampu memecah dan meredam energi ombak. Akibatnya, tanah di sepanjang garis pantai tidak mudah terkikis oleh abrasi, serta permukiman dan lahan warga di belakangnya menjadi lebih aman.\n\nSelain menahan abrasi, lingkungan hutan bakau juga menyimpan kekayaan hayati yang tinggi. Rumpun akar di perairan dangkal menjadi tempat berlindung yang aman sekaligus sumber makanan bagi anak-anak ikan, kepiting, kerang, dan udang sebelum tumbuh besar di laut lepas.\n\nSebaliknya, apabila hutan bakau rusak akibat penebangan liar atau alih fungsi lahan yang tidak terkendali, perlindungan alami pesisir akan melemah. Abrasi dapat mengikis daratan, dan berkurangnya tempat berkembang biak biota laut pada akhirnya akan menurunkan hasil tangkapan nelayan setempat.`,
         questions: [
           {
             question: 'Apa ide pokok dari paragraf kedua bacaan di atas?',
@@ -1418,7 +1653,7 @@
         tp: 'Mengidentifikasi unsur seni rupa (garis, motif, irama) dan makna budaya pada karya ragam hias Nusantara.',
         title: 'Makna Filosofis Ragam Hias Nusantara',
         spark: 'Pernahkah kalian memperhatikan pola ukiran kayu atau motif kain tenun dan batik daerah kita? Menurut kalian, mengapa polanya sering berulang rapi?',
-        passage: `Ragam hias Nusantara adalah bentuk dasar hiasan yang umumnya diulang-ulang sehingga membentuk pola yang indah pada kain batik, tenun, ukiran rumah adat, maupun gerabah. Para perajin tradisional menciptakan motif dari pengamatan terhadap alam sekitar, seperti flora (tumbuhan), fauna (hewan), bentuk geometris, dan figuratif.\n\nSalah satu contohnya adalah motif "Sulur Daun" yang saling menyambung tanpa putus. Garis-garis lengkung yang berulang menciptakan kesan irama (ritme) yang harmonis dan dinamis. Bagi masyarakat Nusantara, motif sulur yang terus tumbuh melambangkan harapan akan kehidupan yang rukun, berkelanjutan, dan penuh rezeki.`,
+        passage: `Ragam hias Nusantara merupakan bentuk dekorasi atau hiasan khas yang umumnya disusun secara berulang dengan pola tertentu. Unsur ragam hias ini mudah kita jumpai pada kain batik, kain tenun tradisional, ukiran kayu pada rumah adat, anyaman bambu, hingga peralatan gerabah.\n\nDalam berkarya, para perajin tradisional banyak mengambil inspirasi dari pengamatan langsung terhadap lingkungan alam sekitar. Motif-motif tersebut umumnya dikelompokkan menjadi motif flora (tumbuhan), fauna (hewan), bentuk geometris seperti garis dan lingkaran, serta motif figuratif yang terinspirasi bentuk manusia.\n\nSalah satu contoh yang sangat dikenal adalah motif "Sulur Daun" yang menggambarkan batang dan daun yang menjalar serta saling menyambung tanpa terputus. Perpaduan garis lengkung yang berulang secara teratur menghadirkan kesan irama (ritme) yang mengalir, harmonis, dan tidak kaku.\n\nLebih dari sekadar penghias permukaan benda, motif sulur yang terus tumbuh dan menyambung juga menyimpan makna filosofis. Bagi masyarakat Nusantara, pola tersebut melambangkan harapan akan kehidupan yang rukun, pertumbuhan yang berkelanjutan, serta rezeki yang terus mengalir.`,
         questions: [
           {
             question: 'Unsur seni rupa apa yang menciptakan kesan irama (ritme) harmonis pada motif Sulur Daun?',
@@ -1491,6 +1726,8 @@
       selectedFocus: 'ALL',
       materials: [],
       account: { ...DEFAULT_ACCOUNT },
+      aiConfig: { ...DEFAULT_AI_CONFIG },
+      isGeneratingAI: false,
       activeSessionMaterial: null,
       activeQuestionIndex: 0,
       quizAnswers: [null, null], // stores selected option index for Q1 & Q2
@@ -1508,6 +1745,7 @@
     // =========================================================================
     function initApp() {
       loadAccount();
+      loadAIConfig();
       loadMaterials();
 
       // Check auth session
@@ -1599,6 +1837,95 @@
 
       // Account Settings Form
       document.getElementById('account-form').addEventListener('submit', handleSaveAccount);
+
+      // Change Password Form
+      document.getElementById('change-password-form').addEventListener('submit', handleChangePassword);
+
+      // AI Settings Form
+      document.getElementById('ai-settings-form').addEventListener('submit', handleSaveAIConfig);
+    }
+
+    function loadAIConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.AI_CONFIG);
+        if (raw) {
+          appState.aiConfig = { ...DEFAULT_AI_CONFIG, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        appState.aiConfig = { ...DEFAULT_AI_CONFIG };
+      }
+      updateAIBadge();
+    }
+
+    function updateAIBadge() {
+      const badge = document.getElementById('ai-key-badge');
+      if (!badge) return;
+      badge.textContent = appState.aiConfig.apiKey ? 'AI Aktif' : 'Atur AI';
+    }
+
+    function openPasswordModal() {
+      document.getElementById('pw-username').value = appState.account.username;
+      document.getElementById('pw-old').value = '';
+      document.getElementById('pw-new').value = '';
+      document.getElementById('pw-confirm').value = '';
+      document.getElementById('pw-error-msg').classList.add('hidden');
+      openModal('modal-password');
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('pw-error-msg');
+      const newUser = document.getElementById('pw-username').value.trim();
+      const oldPw = document.getElementById('pw-old').value;
+      const newPw = document.getElementById('pw-new').value;
+      const confirmPw = document.getElementById('pw-confirm').value;
+
+      if (oldPw !== appState.account.password) {
+        errEl.textContent = 'Password lama tidak sesuai.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (newPw !== confirmPw) {
+        errEl.textContent = 'Konfirmasi password baru tidak sama.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      appState.account.username = newUser || appState.account.username;
+      appState.account.password = newPw;
+      localStorage.setItem(STORAGE_KEYS.ACCOUNT, JSON.stringify(appState.account));
+      closeModal('modal-password');
+      showToast('Password guru berhasil diperbarui!', 'success');
+    }
+
+    function openAISettingsModal() {
+      document.getElementById('ai-provider').value = appState.aiConfig.provider || 'gemini';
+      document.getElementById('ai-model').value = appState.aiConfig.model || 'gemini-3.5-flash-lite';
+      document.getElementById('ai-apikey').value = appState.aiConfig.apiKey || '';
+      openModal('modal-ai-settings');
+    }
+
+    function onAIProviderChange() {
+      const prov = document.getElementById('ai-provider').value;
+      const modelInput = document.getElementById('ai-model');
+      if (prov === 'gemini') {
+        modelInput.value = 'gemini-3.5-flash-lite';
+      } else if (prov === 'groq') {
+        modelInput.value = 'llama-3.3-70b-versatile';
+      }
+    }
+
+    function handleSaveAIConfig(e) {
+      e.preventDefault();
+      appState.aiConfig = {
+        provider: document.getElementById('ai-provider').value,
+        model: document.getElementById('ai-model').value.trim(),
+        apiKey: document.getElementById('ai-apikey').value.trim()
+      };
+      localStorage.setItem(STORAGE_KEYS.AI_CONFIG, JSON.stringify(appState.aiConfig));
+      updateAIBadge();
+      closeModal('modal-ai-settings');
+      showToast('Pengaturan AI Online tersimpan!', 'success');
     }
 
     // =========================================================================
@@ -1670,39 +1997,17 @@
       const container = document.getElementById('grade-cards-container');
       container.innerHTML = GRADE_CONFIG.map((g) => {
         const isSelected = appState.selectedGrade === g.grade;
-        const count = appState.materials.filter((m) => m.grade === g.grade).length;
-
         return `
           <button
             type="button"
             onclick="setGradeFilter('${g.grade}')"
-            class="pid-btn text-left p-5 rounded-3xl border-2 transition-all relative overflow-hidden ${
+            class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${
               isSelected
-                ? `bg-gradient-to-br ${g.gradient} text-white border-transparent shadow-xl scale-[1.02]`
-                : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200 shadow-sm'
+                ? `bg-gradient-to-r ${g.gradient} text-white border-transparent shadow-sm`
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
             }"
           >
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
-                isSelected ? 'bg-white/25 text-white' : g.badgeBg
-              }">
-                ${g.fase}
-              </span>
-              <span class="text-xs font-extrabold ${isSelected ? 'text-white/90' : 'text-slate-400'}">
-                ${count} Materi TP
-              </span>
-            </div>
-            <div class="font-display font-black text-2xl sm:text-3xl tracking-tight">
-              ${g.title}
-            </div>
-            <p class="text-xs sm:text-sm mt-1 font-medium ${isSelected ? 'text-white/90' : 'text-slate-500'}">
-              ${g.desc}
-            </p>
-            ${
-              isSelected
-                ? '<div class="absolute right-4 bottom-4 w-8 h-8 rounded-full bg-white text-slate-900 flex items-center justify-center shadow"><i class="fa-solid fa-check text-sm"></i></div>'
-                : ''
-            }
+            ${g.title}
           </button>
         `;
       }).join('');
@@ -1712,7 +2017,7 @@
       document.querySelectorAll('.focus-filter-btn').forEach((btn) => {
         const focusVal = btn.getAttribute('data-focus');
         const active = appState.selectedFocus === focusVal;
-        btn.className = 'focus-filter-btn px-4 py-2.5 rounded-xl text-sm font-extrabold transition flex items-center gap-2 ';
+        btn.className = 'focus-filter-btn px-3 py-1 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ';
         if (active) {
           if (focusVal === 'Literasi') {
             btn.className += 'bg-teal-600 text-white shadow-sm';
@@ -1735,37 +2040,261 @@
           <button
             type="button"
             onclick="setSubjectFilter('${subj.id}')"
-            class="pid-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base border-2 flex items-center gap-2.5 transition ${
+            class="px-2.5 py-1 rounded-lg font-bold text-xs border flex items-center gap-1.5 transition ${
               isSelected
-                ? 'bg-sky-600 text-white border-sky-600 shadow-md shadow-sky-600/20'
+                ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
             }"
           >
-            <i class="fa-solid ${subj.icon}"></i>
+            <i class="fa-solid ${subj.icon} text-[11px]"></i>
             <span>${subj.label}</span>
           </button>
         `;
       }).join('');
     }
 
-    function renderTPCards() {
-      const grid = document.getElementById('tp-cards-grid');
-      const query = (document.getElementById('tp-search-input')?.value || '').toLowerCase().trim();
+    function getFilteredMaterials() {
+      const titleQuery = (document.getElementById('search-title-input')?.value || '').toLowerCase().trim();
+      const tpQuery = (document.getElementById('search-tp-input')?.value || '').toLowerCase().trim();
+      const searchAllGrades = document.getElementById('search-all-grades-checkbox')?.checked || false;
 
-      const filtered = appState.materials.filter((item) => {
-        const matchGrade = item.grade === appState.selectedGrade;
+      return appState.materials.filter((item) => {
+        const matchGrade = searchAllGrades || item.grade === appState.selectedGrade;
         const matchSubject = appState.selectedSubject === 'ALL' || item.subject === appState.selectedSubject;
         const matchFocus = appState.selectedFocus === 'ALL' || item.focus === appState.selectedFocus;
-        const matchQuery =
-          !query ||
-          item.title.toLowerCase().includes(query) ||
-          item.tp.toLowerCase().includes(query) ||
-          item.subject.toLowerCase().includes(query);
-        return matchGrade && matchSubject && matchFocus && matchQuery;
+        const matchTitle =
+          !titleQuery ||
+          item.title.toLowerCase().includes(titleQuery) ||
+          item.subject.toLowerCase().includes(titleQuery) ||
+          (item.passage && item.passage.toLowerCase().includes(titleQuery));
+        const matchTp =
+          !tpQuery ||
+          item.tp.toLowerCase().includes(tpQuery);
+        return matchGrade && matchSubject && matchFocus && matchTitle && matchTp;
       });
+    }
 
+    async function searchOrGenerateLITNUM() {
+      renderDashboard();
+      const matches = getFilteredMaterials();
+      const topic = (document.getElementById('search-title-input')?.value || '').trim();
+      const tp = (document.getElementById('search-tp-input')?.value || '').trim();
+
+      if (matches.length === 0 && (topic || tp)) {
+        await generateLITNUMWithAI(false);
+      } else if (matches.length > 0) {
+        showToast(`Ditemukan ${matches.length} materi LITNUM sesuai.`, 'info');
+      }
+    }
+
+    async function generateLITNUMWithAI(forceNew = false) {
+      if (appState.isGeneratingAI) return;
+
+      const topic = (document.getElementById('search-title-input')?.value || '').trim();
+      const tp = (document.getElementById('search-tp-input')?.value || '').trim();
+
+      if (!topic && !tp) {
+        showToast('Isi Topik atau Tujuan Pelajaran (TP) terlebih dahulu sebelum generate AI.', 'info');
+        document.getElementById('search-title-input')?.focus();
+        return;
+      }
+
+      if (!navigator.onLine) {
+        showToast('Perangkat sedang offline. Sambungkan internet untuk generate AI online.', 'error');
+        return;
+      }
+
+      if (!appState.aiConfig || !appState.aiConfig.apiKey) {
+        const banner = document.getElementById('ai-status-banner');
+        const statusText = document.getElementById('ai-status-text');
+        if (banner && statusText) {
+          banner.classList.remove('hidden');
+          statusText.textContent = 'API Key AI belum diatur. Klik "Pengaturan API AI" untuk memasukkan kunci Gemini/Groq.';
+        }
+        openAISettingsModal();
+        return;
+      }
+
+      appState.isGeneratingAI = true;
+      const btnIcon = document.getElementById('btn-search-ai-icon');
+      const btnText = document.getElementById('btn-search-ai-text');
+      const banner = document.getElementById('ai-status-banner');
+      const statusText = document.getElementById('ai-status-text');
+
+      if (btnIcon) btnIcon.className = 'fa-solid fa-spinner fa-spin';
+      if (btnText) btnText.textContent = 'Membuat...';
+      if (banner && statusText) {
+        banner.classList.remove('hidden');
+        statusText.textContent = `AI sedang membuat materi LITNUM Kelas ${appState.selectedGrade} untuk topik "${topic || tp}"...`;
+      }
+
+      const subjectLabel = appState.selectedSubject === 'ALL' ? 'Bahasa Indonesia / Matematika' : appState.selectedSubject;
+      const focusLabel = appState.selectedFocus === 'ALL' ? 'Literasi dan Numerasi' : appState.selectedFocus;
+
+      const promptText = `Buat 1 paket aktivitas pembelajaran 10 menit (JSM LITNUM) untuk siswa SD Kelas ${appState.selectedGrade} Kurikulum Merdeka.
+Mata Pelajaran: ${subjectLabel}
+Fokus Penguatan: ${focusLabel}
+Topik: ${topic || 'Sesuai Tujuan Pelajaran'}
+Tujuan Pelajaran (TP): ${tp || 'Menguatkan pemahaman literasi dan numerasi sesuai topik'}
+
+Gunakan format pecahan yang jelas seperti 1/2 atau \frac{1}{2} (hindari menulis "1 per 2" jika maksudnya lambang pecahan). Balas HANYA dengan JSON valid tanpa markdown code block, dengan struktur persis:
+{
+  "title": "Judul aktivitas singkat menarik",
+  "focus": "Literasi atau Numerasi",
+  "subject": "${appState.selectedSubject === 'ALL' ? 'Bahasa Indonesia' : appState.selectedSubject}",
+  "tp": "Rumusan Tujuan Pembelajaran yang jelas",
+  "spark": "1 pertanyaan pemantik pembuka kelas (0-2 menit)",
+  "passage": "Jika fokus Literasi, buat teks bacaan yang sedikit lebih panjang (3-4 paragraf runtut dan kaya detail) untuk siswa SD (2-7 menit); jika Numerasi, buat narasi dan data kontekstual yang jelas",
+  "questions": [
+    {
+      "question": "Pertanyaan 1",
+      "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+      "answer": 0,
+      "explanation": "Pembahasan singkat"
+    },
+    {
+      "question": "Pertanyaan 2",
+      "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+      "answer": 1,
+      "explanation": "Pembahasan singkat"
+    }
+  ],
+  "tip": "Tips penutup singkat untuk guru"
+}`;
+
+      try {
+        let rawReply = '';
+        if (appState.aiConfig.provider === 'groq') {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${appState.aiConfig.apiKey}`
+            },
+            body: JSON.stringify({
+              model: appState.aiConfig.model || 'llama-3.3-70b-versatile',
+              messages: [
+                { role: 'system', content: 'Kamu adalah pembuat materi ajar SD Kurikulum Merdeka yang selalu merespons dengan JSON valid saja.' },
+                { role: 'user', content: promptText }
+              ],
+              temperature: 0.7
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          rawReply = data.choices?.[0]?.message?.content || '';
+        } else {
+          const requestedModel = (appState.aiConfig.model || 'gemini-3.5-flash-lite').trim();
+          const candidates = requestedModel === 'gemini-3.5-flash-lite'
+            ? ['gemini-3.5-flash-lite']
+            : [requestedModel, 'gemini-3.5-flash-lite'];
+
+          let data = null;
+          let lastStatus = null;
+
+          for (const candidateModel of candidates) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidateModel)}:generateContent?key=${encodeURIComponent(appState.aiConfig.apiKey)}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }]
+              })
+            });
+            if (res.ok) {
+              data = await res.json();
+              break;
+            }
+            lastStatus = res.status;
+            if (res.status !== 404) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+          }
+
+          if (!data) {
+            throw new Error(`HTTP ${lastStatus || 404}`);
+          }
+          rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        const cleaned = rawReply.replace(/```json|```/gi, '').trim();
+        const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+        const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
+
+        const created = {
+          id: `jsm-ai-${Date.now()}`,
+          grade: appState.selectedGrade,
+          subject: parsed.subject || (appState.selectedSubject === 'ALL' ? 'Bahasa Indonesia' : appState.selectedSubject),
+          focus: parsed.focus === 'Numerasi' ? 'Numerasi' : 'Literasi',
+          tp: parsed.tp || tp || `Memahami topik ${topic}`,
+          title: parsed.title || topic || 'Materi LITNUM AI',
+          spark: parsed.spark || 'Apa pendapat kalian tentang topik ini?',
+          passage: parsed.passage || '',
+          questions: Array.isArray(parsed.questions) && parsed.questions.length >= 2
+            ? parsed.questions.slice(0, 2)
+            : [
+                {
+                  question: 'Apa gagasan utama dari materi tersebut?',
+                  options: ['Gagasan A', 'Gagasan B', 'Gagasan C', 'Gagasan D'],
+                  answer: 0,
+                  explanation: 'Sesuai isi bacaan/data utama.'
+                },
+                {
+                  question: 'Bagaimana penerapan materi ini di kelas?',
+                  options: ['Penerapan A', 'Penerapan B', 'Penerapan C', 'Penerapan D'],
+                  answer: 1,
+                  explanation: 'Diterapkan dalam aktivitas belajar sehari-hari.'
+                }
+              ],
+          tip: parsed.tip || 'Ajak siswa berdiskusi singkat sebelum lanjut ke inti pelajaran.'
+        };
+
+        appState.materials.unshift(created);
+        saveMaterials();
+        renderDashboard();
+
+        if (banner && statusText) {
+          banner.classList.remove('hidden');
+          statusText.innerHTML = `Materi AI <strong>"${escapeHTML(created.title)}"</strong> berhasil dibuat! Klik <strong>Mulai</strong> pada kartu di bawah.`;
+        }
+        showToast('Materi LITNUM baru berhasil dibuat oleh AI!', 'success');
+      } catch (err) {
+        if (banner && statusText) {
+          banner.classList.remove('hidden');
+          statusText.textContent = `Gagal menghubungi AI online (${err.message}). Periksa API Key atau koneksi internet.`;
+        }
+        showToast('Gagal membuat materi AI online.', 'error');
+      } finally {
+        appState.isGeneratingAI = false;
+        if (btnIcon) btnIcon.className = 'fa-solid fa-magnifying-glass';
+        if (btnText) btnText.textContent = 'Search / AI';
+      }
+    }
+
+    function clearSearchFilters() {
+      const titleInput = document.getElementById('search-title-input');
+      const tpInput = document.getElementById('search-tp-input');
+      const allGradesCb = document.getElementById('search-all-grades-checkbox');
+      if (titleInput) titleInput.value = '';
+      if (tpInput) tpInput.value = '';
+      if (allGradesCb) allGradesCb.checked = false;
+      renderDashboard();
+    }
+
+    function renderTPCards() {
+      const grid = document.getElementById('tp-cards-grid');
+      const titleQuery = (document.getElementById('search-title-input')?.value || '').toLowerCase().trim();
+      const tpQuery = (document.getElementById('search-tp-input')?.value || '').toLowerCase().trim();
+      const searchAllGrades = document.getElementById('search-all-grades-checkbox')?.checked || false;
+
+      const clearAllBtn = document.getElementById('clear-search-btn');
+      if (clearAllBtn) clearAllBtn.classList.toggle('hidden', !(titleQuery || tpQuery || searchAllGrades));
+
+      const filtered = getFilteredMaterials();
+
+      const gradeScopeText = searchAllGrades ? 'Semua Kelas (3–6)' : `Kelas ${appState.selectedGrade}`;
       document.getElementById('tp-count-subtitle').textContent =
-        `Kelas ${appState.selectedGrade} • ${filtered.length} Paket TP tersedia`;
+        `${gradeScopeText} • ${filtered.length} Materi LITNUM tersedia`;
 
       if (filtered.length === 0) {
         grid.innerHTML = `
@@ -1802,6 +2331,9 @@
                 <!-- Badges -->
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 text-xs font-extrabold">
+                      Kelas ${escapeHTML(item.grade)}
+                    </span>
                     <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">
                       ${escapeHTML(item.subject)}
                     </span>
@@ -1853,12 +2385,12 @@
               <button
                 type="button"
                 onclick="startSession('${item.id}')"
-                class="pid-btn w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r ${
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${
                   isLiterasi ? 'from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700' : 'from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700'
-                } text-white font-display font-extrabold text-base shadow-md flex items-center justify-center gap-2.5"
+                } text-white font-display font-extrabold text-sm shadow-sm flex items-center justify-center gap-2 transition"
               >
-                <i class="fa-solid fa-play"></i>
-                <span>Mulai JSM (10 Menit)</span>
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>Mulai</span>
               </button>
             </div>
           </article>
@@ -1921,10 +2453,48 @@
       document.getElementById('teacher-key-tip').textContent =
         mat.tip || 'Ajak siswa menyimpulkan pembelajaran 10 menit sebelum masuk ke materi inti.';
 
-      // Reset Timer & Render Quiz
+      // Reset Timer, set default to full material mode so text reads full & clear, and Render Quiz
       resetTimer();
+      setSessionDisplayMode('material');
       renderQuizQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+    let sessionDisplayMode = 'material';
+
+    function setSessionDisplayMode(mode) {
+      sessionDisplayMode = mode;
+      const matCol = document.getElementById('session-material-column');
+      const qCol = document.getElementById('session-questions-column');
+      const btnMat = document.getElementById('mode-btn-material');
+      const btnQ = document.getElementById('mode-btn-questions');
+      const btnSplit = document.getElementById('mode-btn-split');
+
+      if (!matCol || !qCol) return;
+
+      matCol.classList.remove('hidden', 'lg:col-span-7', 'lg:col-span-12');
+      qCol.classList.remove('hidden', 'lg:col-span-5', 'lg:col-span-12');
+
+      const inactiveClass = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
+      const activeMatClass = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-sky-600 text-white shadow-sm';
+      const activeQClass = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm';
+      const activeSplitClass = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-slate-800 text-white shadow-sm';
+
+      if (btnMat) btnMat.className = mode === 'material' ? activeMatClass : inactiveClass;
+      if (btnQ) btnQ.className = mode === 'questions' ? activeQClass : inactiveClass;
+      if (btnSplit) btnSplit.className = mode === 'split' ? activeSplitClass : inactiveClass;
+
+      if (mode === 'material') {
+        matCol.classList.add('lg:col-span-12');
+        qCol.classList.add('hidden');
+      } else if (mode === 'questions') {
+        matCol.classList.add('hidden');
+        qCol.classList.add('lg:col-span-12');
+      } else {
+        matCol.classList.add('lg:col-span-7');
+        qCol.classList.add('lg:col-span-5');
+      }
     }
 
     function exitSession() {
@@ -2050,15 +2620,15 @@
           feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
           iconEl.className = 'w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 text-xl';
           iconEl.innerHTML = '<i class="fa-solid fa-trophy"></i>';
-          document.getElementById('quiz-feedback-title').textContent = 'Hebat! Jawaban Tepat Sekali!';
-          document.getElementById('quiz-feedback-desc').textContent = q.explanation;
+          document.getElementById('quiz-feedback-title').innerHTML = 'Hebat! Jawaban Tepat Sekali!';
+          document.getElementById('quiz-feedback-desc').innerHTML = escapeHTML(q.explanation);
         } else {
           feedbackBox.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
           iconEl.className = 'w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-xl';
           iconEl.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
-          document.getElementById('quiz-feedback-title').textContent = 'Hampir Tepat! Mari Cermati Lagi';
-          document.getElementById('quiz-feedback-desc').textContent =
-            `Jawaban yang benar adalah ${letters[q.answer]}. ${q.explanation}`;
+          document.getElementById('quiz-feedback-title').innerHTML = 'Hampir Tepat! Mari Cermati Lagi';
+          document.getElementById('quiz-feedback-desc').innerHTML =
+            `Jawaban yang benar adalah <strong>${letters[q.answer]}</strong>. ${escapeHTML(q.explanation)}`;
         }
       } else {
         feedbackBox.classList.add('hidden');
@@ -2508,14 +3078,77 @@
       }, 3200);
     }
 
+
+    function makeFractionSpan(num, den) {
+      return `@@FRAC_START@@<span class="frac-stack" aria-label="${num} per ${den}"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>@@FRAC_END@@`;
+    }
+
+    function formatMathSymbols(str) {
+      if (typeof str !== 'string') return '';
+      let out = str
+        .replace(/\$\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*\$/g, (_, n, d) => makeFractionSpan(n.trim(), d.trim()))
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, (_, n, d) => makeFractionSpan(n.trim(), d.trim()))
+        .replace(/\$\s*\\rightarrow\s*\$/g, ' → ')
+        .replace(/\\rightarrow/g, ' → ')
+        .replace(/\$\s*\\times\s*\$/g, ' × ')
+        .replace(/\\times/g, ' × ')
+        .replace(/\$\s*\\div\s*\$/g, ' ÷ ')
+        .replace(/\\div/g, ' ÷ ')
+        .replace(/\$\s*\\pm\s*\$/g, ' ± ')
+        .replace(/\\pm/g, ' ± ')
+        .replace(/\$\s*\\le\s*\$/g, ' ≤ ')
+        .replace(/\\le/g, ' ≤ ')
+        .replace(/\$\s*\\ge\s*\$/g, ' ≥ ')
+        .replace(/\\ge/g, ' ≥ ')
+        .replace(/\$\s*\\neq\s*\$/g, ' ≠ ')
+        .replace(/\\neq/g, ' ≠ ')
+        .replace(/\$\s*m\^2\s*\$/g, 'm²')
+        .replace(/\bm\^2\b/g, 'm²')
+        .replace(/\$\s*cm\^2\s*\$/g, 'cm²')
+        .replace(/\bcm\^2\b/g, 'cm²')
+        .replace(/\$\s*m\^3\s*\$/g, 'm³')
+        .replace(/\bm\^3\b/g, 'm³')
+        .replace(/\$\s*cm\^3\s*\$/g, 'cm³')
+        .replace(/\bcm\^3\b/g, 'cm³')
+        .replace(/\^2\b/g, '²')
+        .replace(/\^3\b/g, '³')
+        .replace(/\$/g, '');
+
+      // Ubah pola "1 per 2", "2 per 4", "3/4" (di luar tanggal/jam/url) menjadi pecahan susun
+      out = out.replace(/\b(\d{1,3})\s+per\s+(\d{1,3})\b/gi, (_, n, d) => makeFractionSpan(n, d));
+      out = out.replace(/(?<![\w:/-])(\d{1,2})\/(\d{1,2})(?![\w:/-])/g, (match, n, d, offset, fullStr) => {
+        const before = fullStr[offset - 1] || '';
+        const after = fullStr[offset + match.length] || '';
+        if (/[0-9]/.test(before) || /[0-9]/.test(after)) return match;
+        return makeFractionSpan(n, d);
+      });
+
+      return out;
+    }
+
     function escapeHTML(str) {
       if (typeof str !== 'string') return '';
-      return str
+      const normalizedMath = formatMathSymbols(str);
+      const escaped = normalizedMath
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+
+      // Tangani baik token mentah maupun token yang sudah ter-escape (&quot; / spasi / multiline)
+      return escaped
+        .replace(/@@FRAC_START@@(?:<span[^>]*>|&lt;span[^&gt;]*&gt;)aria-label=(?:"|&quot;)([^"&]+)(?:"|&quot;)(?:>|&gt;)(?:<span[^>]*>|&lt;span[^&gt;]*&gt;)([^<]+)(?:<\/span>|&lt;\/span&gt;)(?:<span[^>]*>|&lt;span[^&gt;]*&gt;)([^<]+)(?:<\/span>|&lt;\/span&gt;)(?:<\/span>|&lt;\/span&gt;)@@FRAC_END@@/g,
+          '<span class="frac-stack" aria-label="$1"><span class="frac-num">$2</span><span class="frac-den">$3</span></span>')
+        .replace(/@@FRAC_START@@[\s\S]*?@@FRAC_END@@/g, (m) => {
+          const inner = m.replace(/^@@FRAC_START@@|@@FRAC_END@@$/g, '');
+          return inner
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/&#039;/g, "'")
+            .replace(/&amp;/g, '&');
+        });
     }
 
     // Lightweight Confetti Celebration for PID Screen
